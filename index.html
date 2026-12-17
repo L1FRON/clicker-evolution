@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f1d" />
+  <title>Clicker Evolution 2.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div id="coins-val" class="coins">0</div>
+          <div class="coins-lbl">монет</div>
+        </div>
+        <div class="hud-right">
+          <div id="rb-badge" class="badge-pill purple hidden"></div>
+          <div id="essence-badge" class="badge-pill cyan hidden"></div>
+        </div>
+      </div>
+      <div id="rate-val" class="rate">+0/с · 1 за клік</div>
+      <div class="pills-row">
+        <div id="frenzy-pill" class="event-pill frenzy hidden"></div>
+        <div id="event-pill" class="event-pill hidden"></div>
+      </div>
+    </header>
+
+    <!-- Main Pages -->
+    <main id="pages">
+      <!-- HOME -->
+      <section id="page-home" class="page active">
+        <canvas id="stage-canvas"></canvas>
+        <div class="home-overlay">
+          <div class="item-meta">
+            <h1 id="item-title">Монета</h1>
+            <div id="item-rarity" class="rarity-tag">ЗВИЧАЙНИЙ</div>
+            <div id="item-sub" class="item-sub">×1 за клік</div>
+          </div>
+
+          <button id="daily-quick-btn" class="quick-btn hidden" type="button">Бонус дня!</button>
+
+          <div class="home-bottom">
+            <div id="combo-wrap" class="combo-wrap hidden">
+              <div id="combo-txt" class="combo-txt">КОМБО ×1.0</div>
+              <div class="progress-bar thin"><div id="combo-fill" class="fill"></div></div>
+            </div>
+            <div id="hint-txt" class="hint-txt">Торкайся предмета, щоб заробляти монети</div>
+            <div id="auto-txt" class="auto-txt"></div>
+            <div class="progress-bar"><div id="home-bar-fill" class="fill"></div><span id="home-bar-lbl"></span></div>
+            <button id="buy-next-btn" class="btn btn-gold btn-lg" type="button">Купити</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ITEMS -->
+      <section id="page-items" class="page scroll-page">
+        <div class="section-header" id="items-header">Колекція предметів</div>
+        <div id="items-list" class="card-list"></div>
+        <div class="section-header">Секретні реліквії</div>
+        <div id="secrets-list" class="card-list"></div>
+      </section>
+
+      <!-- SHOP -->
+      <section id="page-shop" class="page scroll-page">
+        <div class="qty-bar">
+          <span>Купувати:</span>
+          <div class="qty-group">
+            <button class="qty-btn active" data-qty="1" type="button">×1</button>
+            <button class="qty-btn" data-qty="10" type="button">×10</button>
+            <button class="qty-btn" data-qty="0" type="button">МАКС</button>
+          </div>
+        </div>
+        <div class="section-header">Покращення</div>
+        <div id="upgrades-list" class="card-list"></div>
+        <div class="section-header">Автоматизація</div>
+        <div id="automation-list" class="card-list"></div>
+      </section>
+
+      <!-- GOALS -->
+      <section id="page-goals" class="page scroll-page">
+        <div class="section-header">Щоденний бонус</div>
+        <div id="daily-card" class="card highlight-card row-between">
+          <div>
+            <div id="daily-title" class="card-title cyan">День 1</div>
+            <div id="daily-desc" class="card-desc">Заходь щодня за монетами та Есенцією!</div>
+          </div>
+          <button id="daily-claim-btn" class="btn btn-cyan" type="button">Забрати!</button>
+        </div>
+
+        <div class="section-header">Щоденні завдання</div>
+        <div id="quests-list" class="card-list"></div>
+
+        <div class="section-header" id="ach-header">Досягнення</div>
+        <div id="ach-list" class="card-list"></div>
+      </section>
+
+      <!-- REBIRTH -->
+      <section id="page-rebirth" class="page scroll-page">
+        <div class="section-header">Rebirth — переродження</div>
+        <div class="card rebirth-card">
+          <div id="rb-mult" class="rb-mult">Постійний множник: ×1</div>
+          <div id="rb-next" class="card-desc center"></div>
+          <div class="req-row">
+            <div id="rb-req-item" class="req-lbl"></div>
+            <div class="progress-bar"><div id="rb-item-fill" class="fill purple"></div><span id="rb-item-lbl"></span></div>
+          </div>
+          <div class="req-row">
+            <div id="rb-req-coins" class="req-lbl"></div>
+            <div class="progress-bar"><div id="rb-coin-fill" class="fill gold"></div><span id="rb-coin-lbl"></span></div>
+          </div>
+          <div class="card-desc center italic">Rebirth скидає монети, основні предмети та покращення. Секретні реліквії, Есенція, досягнення й постійний множник зберігаються!</div>
+          <button id="rb-btn" class="btn btn-purple btn-lg" type="button">Зробити Rebirth</button>
+        </div>
+
+        <div class="section-header" id="ess-header">Магазин Есенції</div>
+        <div id="perks-list" class="card-list"></div>
+
+        <div class="section-header">Етапи Rebirth</div>
+        <div id="rb-stages-list" class="card-list"></div>
+      </section>
+
+      <!-- STATS & SETTINGS -->
+      <section id="page-stats" class="page scroll-page">
+        <div class="section-header">Статистика</div>
+        <div id="stats-list" class="card-list compact"></div>
+
+        <div class="section-header">Налаштування</div>
+        <div class="card-list">
+          <div class="card setting-row">
+            <span class="setting-title">Музика</span>
+            <input id="music-vol" type="range" min="0" max="1" step="0.05" value="0.6" />
+            <label class="switch"><input id="music-sw" type="checkbox" /><span class="slider"></span></label>
+          </div>
+          <div class="card setting-row">
+            <span class="setting-title">Звуки</span>
+            <input id="sfx-vol" type="range" min="0" max="1" step="0.05" value="0.8" />
+            <label class="switch"><input id="sfx-sw" type="checkbox" checked /><span class="slider"></span></label>
+          </div>
+          <div class="card setting-row">
+            <div>
+              <div class="setting-title">Економний режим</div>
+              <div class="card-desc">Менше частинок — плавніша робота на слабких пристроях</div>
+            </div>
+            <label class="switch"><input id="low-sw" type="checkbox" /><span class="slider"></span></label>
+          </div>
+          <div class="card setting-row">
+            <div>
+              <div class="setting-title">Святкові вікна рідкості</div>
+              <div class="card-desc">Показувати вікно при відкритті Rare+ предметів</div>
+            </div>
+            <label class="switch"><input id="popup-sw" type="checkbox" checked /><span class="slider"></span></label>
+          </div>
+          <div class="card setting-row">
+            <div>
+              <div class="setting-title">Ефекти комбо</div>
+              <div class="card-desc">Підсилені спалахи та частинки під час швидких кліків</div>
+            </div>
+            <label class="switch"><input id="combo-sw" type="checkbox" checked /><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="reset-wrap">
+          <button id="reset-btn" class="btn btn-red btn-lg" type="button">Скинути весь прогрес</button>
+          <div class="version-note">Clicker Evolution 2.0 Web · Автозбереження в LocalStorage</div>
+        </div>
+      </section>
+
+      <!-- TOP / LEAGUE -->
+      <section id="page-top" class="page scroll-page">
+        <div class="section-header">Ліга Еволюції</div>
+        <div class="card highlight-card center">
+          <div id="top-league" class="rb-mult gold">Новачок Еволюції</div>
+          <div id="top-score" class="card-title">Твої очки: 0</div>
+          <div id="top-rank" class="card-desc italic">Локальний рейтинг за твоїм прогресом</div>
+        </div>
+        <div class="section-header">Таблиця орієнтирів</div>
+        <div id="league-list" class="card-list compact"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav id="nav">
+      <button class="nav-btn active" data-page="home" type="button"><span>Головна</span><i class="dot"></i></button>
+      <button class="nav-btn" data-page="items" type="button"><span>Предмети</span><i class="dot"></i></button>
+      <button class="nav-btn" data-page="shop" type="button"><span>Магазин</span><i class="dot"></i></button>
+      <button class="nav-btn" data-page="goals" type="button"><span>Цілі</span><i class="dot"></i></button>
+      <button class="nav-btn" data-page="rebirth" type="button"><span>Rebirth</span><i class="dot"></i></button>
+      <button class="nav-btn" data-page="stats" type="button"><span>Статистика</span><i class="dot"></i></button>
+      <button class="nav-btn" data-page="top" type="button"><span>ТОП</span><i class="dot"></i></button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Flash -->
+    <div id="flash" class="flash"></div>
+
+    <!-- Modal -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-card" class="modal-card">
+        <h2 id="modal-title"></h2>
+        <div id="modal-msg" class="modal-msg"></div>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="btn btn-muted hidden" type="button">Скасувати</button>
+          <button id="modal-ok" class="btn btn-gold" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="canvas.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
